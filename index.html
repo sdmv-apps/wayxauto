@@ -140,6 +140,28 @@
   .step .n::before { content: counter(step); }
   .step h3 { font-weight: 700; font-size: 1.02rem; margin: 4px 0 3px; }
   .step p { color: var(--fg-2); margin: 0; font-size: 0.93rem; }
+  /* Setup guide pictures: simple drawings of the screens, the thing to tap ringed in lime. */
+  .guide .step { display: block; }
+  .guide .step h3 { margin: 0 0 6px; }
+  .guide .step p, .guide .step ol { color: var(--fg-2); font-size: 0.95rem; margin: 6px 0 0; }
+  .guide .step ol { padding-left: 1.2em; }
+  .shot { background: #FCFCFB; border: 1px solid rgba(17,21,17,0.12); border-radius: 16px; padding: 10px 12px 12px; max-width: 340px; margin: 14px 0 6px; }
+  .shot.dim { background: rgba(17,21,17,0.08); }
+  .shot .t { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 4px; }
+  .shot .dots { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: var(--fg-2); font-size: 1.1rem; }
+  .shot i.b { display: block; height: 8px; border-radius: 4px; background: rgba(17,21,17,0.10); margin: 12px 10px; }
+  .shot .hit, .shot .dots.hit { border: 2px solid var(--accent); background: rgba(163,222,2,0.16); color: var(--fg); }
+  .shot .hit { border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; margin: 4px 0; }
+  .shot .tap { background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 3px 10px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+  .shot .dlg, .shot .menu { background: #fff; border: 1px solid rgba(17,21,17,0.12); border-radius: 14px; }
+  .shot .dlg { padding: 12px 14px; margin: 8px; }
+  .shot .dlg .row { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 10px; }
+  .shot .dlg .row i.b { width: 44px; margin: 0; }
+  .shot .menu { padding: 6px; margin: 2px 0 6px 40px; box-shadow: 0 6px 18px rgba(17,21,17,0.10); }
+  .shot .card { background: var(--glass); border: 1px solid rgba(17,21,17,0.08); border-radius: 14px; padding: 12px; }
+  .shot .card b { display: block; margin-bottom: 8px; }
+  .shot .ok { color: #4F7A00; font-weight: 700; }
+  .cap { font-size: 0.82rem; color: var(--fg-2); margin: 0 0 4px; }
   .faq { display: grid; gap: 12px; }
   .faq .step { display: block; }
   .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -283,8 +305,8 @@
             <li>Kalau Android bilang browser kamu tidak diizinkan menginstal aplikasi: ketuk <b>Setelan</b>, aktifkan <b>Izinkan dari sumber ini</b>, lalu kembali.</li>
             <li>Ketuk <b>Instal</b>, lalu <b>Buka</b>.</li>
           </ol>
-          <p lang="en">Updating? Install the new version over the old one. Your setup and keys are kept.</p>
-          <p lang="id">Mau update? Instal versi baru langsung di atas versi lama. Setup dan kunci kamu tetap tersimpan.</p></div>
+          <p lang="en">Updating? From WayXAuto 0.2.13, tap <b>Update</b> when the app offers it and it installs the new version for you. Or install the new version from here over the old one. Your setup and keys are kept.</p>
+          <p lang="id">Mau update? Mulai WayXAuto 0.2.13, ketuk <b>Update</b> saat aplikasi menawarkannya dan versi baru diinstal untuk kamu. Atau instal versi baru dari sini di atas versi lama. Setup dan kunci kamu tetap tersimpan.</p></div>
         <div class="step"><h3><span lang="en">Play Protect says the app is unknown or unsafe</span><span lang="id">Play Protect bilang aplikasi ini tidak dikenal atau tidak aman</span></h3>
           <p lang="en">Play Protect warns about apps that don't come from the Play Store. Tap <b>More details</b>, then <b>Install anyway</b>. If it offers to scan the app, you can let it.</p>
           <p lang="id">Play Protect memperingatkan semua aplikasi yang bukan dari Play Store. Ketuk <b>Detail selengkapnya</b>, lalu <b>Tetap instal</b>. Kalau ditawari untuk memindai aplikasinya, boleh saja.</p>
@@ -299,12 +321,71 @@
       <p class="eyebrow"><span lang="en">Getting started</span><span lang="id">Mulai</span></p>
       <h2 lang="en">Three steps to the dash</h2>
       <h2 lang="id">Tiga langkah ke dasbor</h2>
-      <p class="lead" lang="en">A short one-time setup. The app walks you through it and checks each step before you ride.</p>
-      <p class="lead" lang="id">Setup singkat, cukup sekali. Aplikasi akan memandu kamu dan mengecek setiap langkah sebelum berangkat.</p>
+      <p class="lead" lang="en">A short one-time setup. The app walks you through it and checks each step before you ride. Stuck? See the <a href="#guide">setup guide with pictures</a>.</p>
+      <p class="lead" lang="id">Setup singkat, cukup sekali. Aplikasi akan memandu kamu dan mengecek setiap langkah sebelum berangkat. Bingung? Lihat <a href="#guide">panduan setup dengan gambar</a>.</p>
       <div class="steps">
         <div class="step"><span class="n"></span><div lang="en"><h3>Install WayXAuto</h3><p>Download the APK and allow the install from your browser or files app.</p></div><div lang="id"><h3>Instal WayXAuto</h3><p>Unduh APK-nya, lalu izinkan instalasi dari browser atau aplikasi file kamu.</p></div></div>
         <div class="step"><span class="n"></span><div lang="en"><h3>Get the keys &amp; start Android Auto's head unit server</h3><p>Tap Get keys: WayXAuto downloads two free public files and sets them up. Then turn on Android Auto developer mode and start its head unit server. The app shows each step and ticks it off by itself.</p></div><div lang="id"><h3>Unduh kunci &amp; jalankan server head unit Android Auto</h3><p>Ketuk Unduh kunci: WayXAuto akan mengunduh dua file publik gratis dan langsung memasangnya. Lalu aktifkan mode developer Android Auto dan jalankan server head unit-nya. Aplikasi menampilkan setiap langkah dan mencentangnya sendiri.</p></div></div>
         <div class="step"><span class="n"></span><div lang="en"><h3>Turn on your motorcycle and pick its display</h3><p>Open WayXAuto, tap Find and choose your motorcycle. Android Auto appears on the dash.</p></div><div lang="id"><h3>Nyalakan motor dan pilih layarnya</h3><p>Buka WayXAuto, ketuk Cari, lalu pilih motor kamu. Android Auto akan muncul di dasbor.</p></div></div>
+      </div>
+    </section>
+
+    <section id="guide" class="guide">
+      <p class="eyebrow"><span lang="en">Setup guide</span><span lang="id">Panduan setup</span></p>
+      <h2 lang="en">Step by step, with pictures</h2>
+      <h2 lang="id">Langkah demi langkah, dengan gambar</h2>
+      <p class="lead" lang="en">Everything from installing to seeing Android Auto on your bike. The pictures are simple drawings: look for the item ringed in green. WayXAuto's setup screen checks each step and turns it green by itself.</p>
+      <p class="lead" lang="id">Semua langkah dari instal sampai Android Auto muncul di motor. Gambarnya berupa sketsa sederhana: cari bagian yang dilingkari hijau. Layar setup WayXAuto mengecek setiap langkah dan menandainya hijau sendiri.</p>
+      <div class="faq">
+        <div class="step"><h3><span lang="en">1 · Install WayXAuto</span><span lang="id">1 · Instal WayXAuto</span></h3>
+          <p lang="en">Download it from this page and allow the install. Android shows a few safety prompts the first time: see <a href="#install">Installing the APK</a>.</p>
+          <p lang="id">Unduh dari halaman ini lalu izinkan instalasinya. Android menampilkan beberapa peringatan keamanan saat pertama kali: lihat <a href="#install">Cara instal APK</a>.</p></div>
+
+        <div class="step"><h3><span lang="en">2 · Get the head unit keys</span><span lang="id">2 · Unduh kunci head unit</span></h3>
+          <p lang="en">Open WayXAuto and continue to setup. In step 1, tap <b>Get keys</b>. WayXAuto downloads two free public files and sets them up. No sign-in.</p>
+          <p lang="id">Buka WayXAuto dan lanjut ke setup. Di langkah 1, ketuk <b>Unduh kunci</b>. WayXAuto mengunduh dua file publik gratis dan langsung memasangnya. Tanpa login.</p>
+          <div class="shot" aria-hidden="true"><div class="card"><b><span lang="en">1 · Head unit keys</span><span lang="id">1 · Kunci head unit</span></b><i class="b" style="width:70%;margin:6px 0 10px"></i><div class="hit" style="justify-content:center"><span lang="en">Get keys</span><span lang="id">Unduh kunci</span></div></div></div>
+          <p class="cap" lang="en">WayXAuto's setup screen</p><p class="cap" lang="id">Layar setup WayXAuto</p></div>
+
+        <div class="step"><h3><span lang="en">3 · Android Auto</span><span lang="id">3 · Android Auto</span></h3>
+          <p lang="en">Step 2 turns green if Android Auto is installed. If it isn't, or only a placeholder is, tap <b>Install</b> and update it from the Play Store.</p>
+          <p lang="id">Langkah 2 jadi hijau kalau Android Auto sudah terinstal. Kalau belum, atau baru versi sementara, ketuk <b>Instal</b> lalu update dari Play Store.</p></div>
+
+        <div class="step"><h3><span lang="en">4 · Turn on Android Auto developer mode</span><span lang="id">4 · Aktifkan mode developer Android Auto</span></h3>
+          <p lang="en">Only needed once. In WayXAuto's step 3, tap <b>Open Android Auto settings</b>. Scroll to the very bottom and tap <b>Version</b> about 10 times.</p>
+          <p lang="id">Cukup sekali. Di langkah 3 WayXAuto, ketuk <b>Buka pengaturan Android Auto</b>. Gulir ke paling bawah, lalu ketuk <b>Versi</b> (Version) sekitar 10 kali.</p>
+          <div class="shot" aria-hidden="true"><div class="t">Android Auto <span class="dots">&#8942;</span></div><i class="b" style="width:55%"></i><i class="b" style="width:40%"></i><i class="b" style="width:62%"></i><i class="b" style="width:34%"></i>
+            <div class="hit"><span><span lang="en">Version</span><span lang="id">Versi</span></span><span class="tap"><span lang="en">Tap &times;10</span><span lang="id">Ketuk 10&times;</span></span></div></div>
+          <p class="cap" lang="en">At the very bottom of Android Auto's settings</p><p class="cap" lang="id">Di paling bawah pengaturan Android Auto</p>
+          <p lang="en">Android Auto asks to allow development settings. Tap <b>OK</b>.</p>
+          <p lang="id">Android Auto minta izin untuk setelan developer. Ketuk <b>OK</b>.</p>
+          <div class="shot dim" aria-hidden="true"><div class="dlg"><i class="b" style="width:75%;margin:4px 0 12px;height:10px"></i><i class="b" style="width:95%;margin:6px 0"></i><i class="b" style="width:60%;margin:6px 0"></i><div class="row"><i class="b"></i><span class="hit" style="margin:0">OK</span></div></div></div></div>
+
+        <div class="step"><h3><span lang="en">5 · Start the head unit server</span><span lang="id">5 · Jalankan head unit server</span></h3>
+          <p lang="en">Still in Android Auto's settings, tap <b>&#8942;</b> at the top right, then <b>Start head unit server</b>. No &#8942; menu? Do step 4 again. Then go back to WayXAuto: the step turns green by itself.</p>
+          <p lang="id">Masih di pengaturan Android Auto, ketuk <b>&#8942;</b> di kanan atas, lalu pilih <b>Start head unit server</b>. Menu &#8942; tidak ada? Ulangi langkah 4. Lalu kembali ke WayXAuto: langkah ini otomatis jadi hijau.</p>
+          <div class="shot" aria-hidden="true"><div class="t">Android Auto <span class="dots hit">&#8942;</span></div>
+            <div class="menu"><i class="b" style="width:60%"></i><div class="hit"><span>Start head unit server</span><span class="tap"><span lang="en">Tap</span><span lang="id">Ketuk</span></span></div><i class="b" style="width:45%"></i></div><i class="b" style="width:50%"></i></div>
+          <p class="cap" lang="en">The &#8942; menu at the top right of Android Auto's settings</p><p class="cap" lang="id">Menu &#8942; di kanan atas pengaturan Android Auto</p>
+          <p lang="en"><b>After every phone restart</b>, or after <b>Clear all</b> in Recents, Android Auto stops this server. Do this step 5 again; nothing else.</p>
+          <p lang="id"><b>Setiap kali HP restart</b>, atau setelah <b>Hapus semua</b> di Terbaru, Android Auto menghentikan server ini. Ulangi langkah 5 ini saja; yang lain tidak perlu.</p></div>
+
+        <div class="step"><h3><span lang="en">6 · Xiaomi, Redmi and POCO only</span><span lang="id">6 · Khusus Xiaomi, Redmi, dan POCO</span></h3>
+          <p lang="en">These phones pause Android Auto in the background. In WayXAuto's step 4, tap <b>Open Android Auto app info</b>, turn on <b>Autostart</b>, set <b>Battery saver</b> to <b>No restrictions</b>, then come back and tap <b>Done</b>.</p>
+          <p lang="id">HP ini menjeda Android Auto di latar belakang. Di langkah 4 WayXAuto, ketuk <b>Buka info aplikasi Android Auto</b>, aktifkan <b>Mulai otomatis</b> (Autostart), atur <b>Penghemat baterai</b> (Battery saver) ke <b>Tanpa batasan</b> (No restrictions), lalu kembali dan ketuk <b>Selesai</b>.</p></div>
+
+        <div class="step"><h3><span lang="en">7 · Connect to your motorcycle</span><span lang="id">7 · Hubungkan ke motor</span></h3>
+          <p lang="en">Turn on your motorcycle. In WayXAuto, tap <b>Find</b> and choose your motorcycle. WayXAuto saves it, and next time it connects by itself when you open the app.</p>
+          <p lang="id">Nyalakan motor. Di WayXAuto, ketuk <b>Cari</b>, lalu pilih motor kamu. WayXAuto menyimpannya, dan lain kali langsung terhubung saat aplikasi dibuka.</p>
+          <div class="shot" aria-hidden="true"><div class="card"><b><span lang="en">Choose your head unit</span><span lang="id">Pilih head unit kamu</span></b>
+            <div class="hit"><span>OMOWAY <span class="ok">&middot; <span lang="en">saved</span><span lang="id">tersimpan</span></span></span><span class="tap"><span lang="en">Tap</span><span lang="id">Ketuk</span></span></div><i class="b" style="width:55%"></i><i class="b" style="width:48%"></i></div></div>
+          <p class="cap" lang="en">WayXAuto's list of nearby motorcycles</p><p class="cap" lang="id">Daftar motor di sekitar di WayXAuto</p></div>
+        <div class="step"><h3><span lang="en">8 · Open Navigation on your motorcycle</span><span lang="id">8 · Buka Navigasi di motor</span></h3>
+          <p lang="en">Your motorcycle shows Android Auto only on its <b>Navigation</b> screen, not on the main dashboard. On the <b>READY</b> screen, tap <b>Start Navigation</b>. Or press the four-dot button twice, then push the joystick left. Android Auto fills the map area.</p>
+          <p lang="id">Motor kamu menampilkan Android Auto hanya di layar <b>Navigasi</b>, bukan di dasbor utama. Di layar <b>READY</b>, ketuk <b>Start Navigation</b>. Atau tekan tombol empat titik dua kali, lalu dorong joystick ke kiri. Android Auto memenuhi area peta.</p>
+          <div class="shot" aria-hidden="true"><div class="t">READY <span class="dots">&#8942;</span></div><i class="b" style="width:50%"></i><i class="b" style="width:35%"></i>
+            <div class="hit"><span>Start Navigation</span><span class="tap"><span lang="en">Tap</span><span lang="id">Ketuk</span></span></div></div>
+          <p class="cap" lang="en">The motorcycle's READY screen</p><p class="cap" lang="id">Layar READY motor</p></div>
       </div>
     </section>
 
@@ -340,14 +421,30 @@
             <li>Open Settings &rarr; Apps &rarr; <b>Android Auto</b> (or tap <b>Open Android Auto app info</b> in WayXAuto).</li>
             <li>Turn on <b>Autostart</b>.</li>
             <li>Tap <b>Battery saver</b> and choose <b>No restrictions</b>.</li>
+            <li>Do the same for <b>WayXAuto</b>, and lock WayXAuto in Recents (press and hold its card, then tap the lock) so Clear all doesn't close it.</li>
             <li>Come back to WayXAuto and start Android Auto again.</li>
           </ol>
+          <p lang="en"><b>Still not answering?</b> On some HyperOS phones only clearing Android Auto's data helps. In Android Auto's app info tap <b>Clear data</b> &rarr; <b>Clear all data</b> (and <b>Clear cache</b>). This turns Android Auto's developer mode off, so do steps 4 and 5 of the guide again: tap Version 10 times, then &#8942; &rarr; <b>Start head unit server</b>.</p>
           <ol lang="id">
             <li>Buka Pengaturan &rarr; Aplikasi &rarr; <b>Android Auto</b> (atau ketuk <b>Buka info aplikasi Android Auto</b> di WayXAuto).</li>
             <li>Aktifkan <b>Mulai otomatis</b> (Autostart).</li>
             <li>Ketuk <b>Penghemat baterai</b> (Battery saver), lalu pilih <b>Tanpa batasan</b> (No restrictions).</li>
+            <li>Lakukan hal yang sama untuk <b>WayXAuto</b>, dan kunci WayXAuto di Aplikasi terbaru (tekan lama kartunya, lalu ketuk gembok) supaya Hapus semua tidak menutupnya.</li>
             <li>Kembali ke WayXAuto, lalu mulai Android Auto lagi.</li>
-          </ol></details>
+          </ol>
+          <p lang="id"><b>Masih tidak merespons?</b> Di beberapa HP HyperOS, hanya menghapus data Android Auto yang berhasil. Di info aplikasi Android Auto ketuk <b>Hapus data</b> &rarr; <b>Hapus semua data</b> (dan <b>Hapus cache</b>). Ini mematikan mode developer Android Auto, jadi ulangi langkah 4 dan 5 di panduan: ketuk Versi 10 kali, lalu &#8942; &rarr; <b>Start head unit server</b>.</p></details>
+        <details class="step"><summary><h3><span lang="en">WayXAuto says Android Auto's server is off</span><span lang="id">WayXAuto bilang server Android Auto mati</span></h3></summary>
+          <p lang="en">This happens after a phone restart, after <b>Clear all</b> in Recents, or when Android Auto stops it. Open Android Auto's settings, tap <b>&#8942;</b> at the top right and then <b>Start head unit server</b> (<a href="#guide">step 5 of the guide</a>). WayXAuto connects by itself once the server is back.</p>
+          <p lang="id">Ini terjadi setelah HP restart, setelah <b>Hapus semua</b> di Terbaru, atau saat Android Auto menghentikannya. Buka pengaturan Android Auto, ketuk <b>&#8942;</b> di kanan atas, lalu <b>Start head unit server</b> (<a href="#guide">langkah 5 di panduan</a>). WayXAuto akan terhubung sendiri begitu server jalan lagi.</p></details>
+        <details class="step"><summary><h3><span lang="en">I can't find my motorcycle in the list</span><span lang="id">Motor saya tidak ada di daftar</span></h3></summary>
+          <p lang="en">Keep the list open: WayXAuto keeps searching for up to 2 minutes and adds motorcycles as it finds them. With many OMOWAYs around, scroll the list; motorcycles already in use by another phone are lower down, marked <b>In use</b>, and TVs and other devices are at the bottom. After you've connected once, your motorcycle is always at the top, marked <b>saved</b>.</p>
+          <p lang="id">Biarkan daftarnya terbuka: WayXAuto terus mencari sampai 2 menit dan menambahkan motor yang ditemukan. Kalau banyak OMOWAY di sekitar, gulir daftarnya; motor yang sedang dipakai HP lain ada lebih bawah, bertanda <b>Sedang dipakai</b>, dan TV serta perangkat lain ada di paling bawah. Setelah sekali terhubung, motor kamu selalu ada di paling atas, bertanda <b>tersimpan</b>.</p></details>
+        <details class="step"><summary><h3><span lang="en">How do I update WayXAuto?</span><span lang="id">Bagaimana cara update WayXAuto?</span></h3></summary>
+          <p lang="en">When a new version is out, WayXAuto offers it when you open the app. Tap <b>Update</b>: it downloads the new version, checks it is the original file signed by SDMV, and Android asks you to confirm. The first time, Android also asks you to let WayXAuto install apps: turn on <b>Allow from this source</b>. Your setup and keys are kept. You can also download the new version from this page and install it over the old one.</p>
+          <p lang="id">Saat ada versi baru, WayXAuto menawarkannya waktu aplikasi dibuka. Ketuk <b>Update</b>: aplikasi mengunduh versi baru, mengecek file-nya asli dan ditandatangani SDMV, lalu Android minta konfirmasi. Pertama kali, Android juga minta izin supaya WayXAuto boleh menginstal aplikasi: aktifkan <b>Izinkan dari sumber ini</b>. Setup dan kunci kamu tetap tersimpan. Kamu juga bisa mengunduh versi baru dari halaman ini dan menginstalnya di atas versi lama.</p></details>
+        <details class="step"><summary><h3><span lang="en">Connected, but nothing shows on my motorcycle</span><span lang="id">Sudah terhubung, tapi tidak muncul di motor</span></h3></summary>
+          <p lang="en">Open the motorcycle's <b>Navigation</b> screen: tap <b>Start Navigation</b> on the READY screen, or press the four-dot button twice and push the joystick left. Other screens don't show Android Auto. If it still shows the OMOWAY app's picture, see the next question.</p>
+          <p lang="id">Buka layar <b>Navigasi</b> di motor: ketuk <b>Start Navigation</b> di layar READY, atau tekan tombol empat titik dua kali lalu dorong joystick ke kiri. Layar lain tidak menampilkan Android Auto. Kalau masih tampilan aplikasi OMOWAY, lihat pertanyaan berikutnya.</p></details>
         <details class="step"><summary><h3><span lang="en">My motorcycle still shows the OMOWAY app</span><span lang="id">Motor saya masih menampilkan aplikasi OMOWAY</span></h3></summary>
           <p lang="en">Your motorcycle shows one phone app at a time, so the OMOWAY app has to let go first.</p>
           <p lang="id">Motor kamu hanya bisa menampilkan satu aplikasi HP dalam satu waktu, jadi aplikasi OMOWAY harus dihentikan dulu.</p>
@@ -367,7 +464,22 @@
       <h2 lang="en">What's new</h2>
       <h2 lang="id">Yang baru</h2>
       <div class="faq">
-        <details class="step" open><summary><h3>WayXAuto 0.2.12<span class="tag"><span lang="en">Latest</span><span lang="id">Terbaru</span></span><span class="when"><span lang="en">22 Nov 2026</span><span lang="id">22 Nov 2026</span></span></h3></summary>
+        <details class="step" open><summary><h3>WayXAuto 0.2.13<span class="tag"><span lang="en">Latest</span><span lang="id">Terbaru</span></span><span class="when"><span lang="en">16 Dec 2026</span><span lang="id">16 Des 2026</span></span></h3></summary>
+          <ul lang="en">
+            <li><b>Connects to your motorcycle by itself.</b> WayXAuto saves the last motorcycle you connected to and reconnects when you open the app. Tap Search other bikes to choose another, or Change to turn this off.</li>
+            <li><b>Easier to find your motorcycle.</b> With many OMOWAYs around, yours is at the top, then the other motorcycles, then TVs and other devices. WayXAuto keeps looking for up to 2 minutes.</li>
+            <li><b>Help when it won't connect.</b> A checklist shows what to check, with a setup guide in pictures and how to open Navigation on your motorcycle. Includes extra steps for Xiaomi, Redmi and POCO.</li>
+            <li><b>Updates inside the app.</b> From this version, tap Update and WayXAuto downloads and checks the new version, then Android asks you to install it.</li>
+            <li><b>Cooler phone.</b> The Android Auto picture pauses when no motorcycle is connected and you're not watching it, and the stream eases off when your phone gets hot.</li>
+          </ul>
+          <ul lang="id">
+            <li><b>Terhubung ke motor dengan sendirinya.</b> WayXAuto menyimpan motor yang terakhir terhubung dan menyambung lagi saat aplikasi dibuka. Ketuk Cari motor lain untuk memilih yang lain, atau Ubah untuk mematikannya.</li>
+            <li><b>Motor lebih mudah ditemukan.</b> Kalau banyak OMOWAY di sekitar, motor kamu ada di paling atas, lalu motor lain, lalu TV dan perangkat lain. WayXAuto terus mencari sampai 2 menit.</li>
+            <li><b>Bantuan saat tidak bisa terhubung.</b> Daftar cek menunjukkan apa yang perlu dicek, dengan panduan setup bergambar dan cara membuka Navigasi di motor. Ada langkah tambahan untuk Xiaomi, Redmi, dan POCO.</li>
+            <li><b>Update langsung di aplikasi.</b> Mulai versi ini, ketuk Update dan WayXAuto mengunduh serta mengecek versi baru, lalu Android meminta kamu menginstalnya.</li>
+            <li><b>HP lebih dingin.</b> Gambar Android Auto dijeda saat tidak ada motor yang terhubung dan kamu tidak sedang melihatnya, dan stream diringankan saat HP panas.</li>
+          </ul></details>
+        <details class="step"><summary><h3>WayXAuto 0.2.12<span class="when"><span lang="en">22 Nov 2026</span><span lang="id">22 Nov 2026</span></span></h3></summary>
           <ul lang="en">
             <li><b>YouTube on your bike.</b> Play your own playlist on the motorcycle's display: paste a link or Share from the YouTube app, then tap Play on bike. Only watch when you've stopped somewhere safe.</li>
             <li><b>Bike buttons work.</b> Your bike's Bluetooth play/pause and next/previous control the video. Exit to Android Auto from your phone at any time.</li>
