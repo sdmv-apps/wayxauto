@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: releases-json
@@ -45,5 +44,3 @@ jobs:
           args=(-f message="Update download count" -f branch=main -f content="$(base64 -w0 new.json)")
           if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
           gh api -X PUT "repos/$REPO/contents/releases.json" "${args[@]}" --jq .commit.sha
-          # A commit made with the workflow's own token may not rebuild the site by itself.
-          gh api -X POST "repos/$REPO/pages/builds" --jq .status
