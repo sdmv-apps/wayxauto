@@ -664,8 +664,13 @@
       });
     });
 
-    fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases")
-      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    function getJson(url, opts) {
+      return fetch(url, opts).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); });
+    }
+    // releases.json is written every hour by .github/workflows/releases.yml. GitHub's own API refuses visitors after
+    // 60 requests an hour per address (many riders share one), so it is only the fallback.
+    getJson("releases.json", { cache: "no-cache" })
+      .catch(function () { return getJson("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases?per_page=100"); })
       .then(function (releases) {
         if (!Array.isArray(releases) || !releases.length) throw new Error("no releases");
         // Total downloads = every APK asset across every published release.

@@ -1,0 +1,49 @@
+name: Refresh releases.json
+
+# The website reads its version, APK link and download total from releases.json instead of
+# GitHub's API, which refuses visitors after 60 requests an hour per internet address.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: releases-json
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Update releases.json when the numbers changed
+        shell: bash
+        run: |
+          gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[] | select(.draft | not)
+            | {tag_name, draft, prerelease, assets: [.assets[] | {name, download_count, browser_download_url}]}' \
+            | jq -s . > new.json
+          # Never replace good numbers with an empty list.
+          jq -e 'any(.[].assets[]; .name | test("\\.apk$"; "i"))' new.json > /dev/null
+
+          sha=""
+          if gh api "repos/$REPO/contents/releases.json?ref=main" > current.json 2> error.txt; then
+            sha=$(jq -r .sha current.json)
+            jq -r .content current.json | base64 -d > old.json
+            if cmp -s old.json new.json; then echo "No change."; exit 0; fi
+          elif ! grep -q "HTTP 404" error.txt; then
+            cat error.txt; exit 1
+          fi
+
+          args=(-f message="Update download count" -f branch=main -f content="$(base64 -w0 new.json)")
+          if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
+          gh api -X PUT "repos/$REPO/contents/releases.json" "${args[@]}" --jq .commit.sha
+          # A commit made with the workflow's own token may not rebuild the site by itself.
+          gh api -X POST "repos/$REPO/pages/builds" --jq .status
